@@ -1,0 +1,17 @@
+{
+  "name": "shortlistrelay",
+  "version": "0.1.0",
+  "description": "Read-only ShortlistRelay client for sales provider comparison and pilot cost estimates",
+  "type": "module",
+  "exports": "./javascript/shortlistrelay.mjs",
+  "main": "./javascript/shortlistrelay.mjs",
+  "files": ["javascript/shortlistrelay.mjs"],
+  "engines": {"node": ">=20"},
+  "author": "GhostForge LLC",
+  "license": "MIT",
+  "homepage": "https://shortlistrelay.com/developers",
+  "repository": {"type": "git", "url": "git+https://github.com/ShortlistRelay/shortlistrelay-sdk.git"},
+  "keywords": ["sales", "pricing", "shortlistrelay"],
+  "scripts": {"test": "node --test javascript/test.mjs"},
+  "publishConfig": {"access": "public", "registry": "https://registry.npmjs.org/"}
+}

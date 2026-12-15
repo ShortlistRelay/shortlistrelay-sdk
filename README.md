@@ -2,6 +2,10 @@
 
 Find sales providers, compare contract terms and model a pilot with the [ShortlistRelay public API](https://shortlistrelay.com/developers). The Python and JavaScript clients use standard libraries. No account or API key is required.
 
+## Import the installed client
+
+For Python, use `import shortlistrelay as sr`. For Node.js, use `import {search, shortlist, offer, compare, estimate} from "shortlistrelay"`. The examples below also work from a source checkout with no installation.
+
 ## Run a Japan market entry example
 
 A buyer wants a human agency with a monthly base rate of at most JPY 250,000. The examples search for Japan references, follow every result page, filter the quoted rates locally and then compare monthly service with a separate per-appointment option.
@@ -13,7 +17,7 @@ python3 python/example.py
 node javascript/example.mjs
 ```
 
-Choose Python 3.10+ or Node.js 20+. Copy [shortlistrelay.py](python/shortlistrelay.py) or [shortlistrelay.mjs](javascript/shortlistrelay.mjs) beside your own script to use the client without a package registry.
+Choose Python 3.10+ or Node.js 20+. Copy [shortlistrelay.py](https://github.com/ShortlistRelay/shortlistrelay-sdk/blob/main/python/shortlistrelay.py) or [shortlistrelay.mjs](https://github.com/ShortlistRelay/shortlistrelay-sdk/blob/main/javascript/shortlistrelay.mjs) beside your own script to use the client without a package registry.
 
 ### Python
 
@@ -40,7 +44,7 @@ console.log(await compare('sukima-1', 'marsiees-1'))
 console.log(await estimate('sukima-1', 8))
 ```
 
-The snippets filter one page. See the runnable [Python](python/example.py) and [JavaScript](javascript/example.mjs) examples for pagination.
+The snippets filter one page. See the runnable [Python](https://github.com/ShortlistRelay/shortlistrelay-sdk/blob/main/python/example.py) and [JavaScript](https://github.com/ShortlistRelay/shortlistrelay-sdk/blob/main/javascript/example.mjs) examples for pagination.
 
 ## Interpreting a shortlist
 
@@ -64,4 +68,4 @@ python3 python/test_sdk.py
 node --test javascript/test.mjs
 ```
 
-[MIT](LICENSE) covers the SDK code. The [published dataset](https://huggingface.co/datasets/ShortlistRelay/sales-cost-scenarios) has [separate CC BY 4.0 terms](https://github.com/ShortlistRelay/sales-cost-scenarios/blob/main/LICENSE.md). See the [website terms](https://shortlistrelay.com/terms) for API content.
+[MIT](https://github.com/ShortlistRelay/shortlistrelay-sdk/blob/main/LICENSE) covers the SDK code. The [published dataset](https://huggingface.co/datasets/ShortlistRelay/sales-cost-scenarios) has [separate CC BY 4.0 terms](https://github.com/ShortlistRelay/sales-cost-scenarios/blob/main/LICENSE.md). See the [website terms](https://shortlistrelay.com/terms) for API content.
