@@ -2,6 +2,15 @@
 
 Find sales providers, compare contract terms and model a pilot with the [ShortlistRelay public API](https://shortlistrelay.com/developers). The Python and JavaScript clients use standard libraries. No account or API key is required.
 
+## Install a client
+
+| Runtime | Package | Install |
+| --- | --- | --- |
+| Python 3.10+ | [PyPI](https://pypi.org/project/shortlistrelay/) | `python3 -m pip install shortlistrelay` |
+| Node.js 20+ | [npm](https://www.npmjs.com/package/shortlistrelay) | `npm install shortlistrelay` |
+
+[When three months costs a year](https://shortlistrelay.github.io/shortlistrelay-sdk/) shows how to reproduce 99 pilot budgets from a fixed snapshot with the Python standard library.
+
 ## Import the installed client
 
 For Python, use `import shortlistrelay as sr`. For Node.js, use `import {search, shortlist, offer, compare, estimate} from "shortlistrelay"`. The examples below also work from a source checkout with no installation.
