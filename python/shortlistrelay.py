@@ -65,3 +65,38 @@ def shortlist(offers, *, currency, unit, max_rate):
             if row["currency"] == currency and row["unit"] == unit
             and type(row["rate"]) in (int, float) and 0 <= row["rate"] <= max_rate
             and row["basis"] in ("from", "published")]
+
+
+def outcomes(*, cost_usd, months, bookings_per_month=None, meetings_per_month=None,
+             qualified_per_month=None, new_customers=None, gross_profit_usd=None):
+    """Calculate modeled funnel metrics locally. Costs, wins and profit are period totals."""
+    import math
+    monthly = [bookings_per_month, meetings_per_month, qualified_per_month]
+    if type(months) is not int or not 1 <= months <= 120:
+        raise ValueError("Expected 1–120 months")
+    for value in monthly + [new_customers]:
+        if value is not None and (type(value) is not int or not 0 <= value <= 10**9):
+            raise ValueError("Invalid count")
+    for value in [cost_usd] + ([] if gross_profit_usd is None else [gross_profit_usd]):
+        if type(value) not in (int, float) or not (value == 0 or .01 <= value <= 10**12):
+            raise ValueError("Invalid USD total")
+    stages = [v * months for v in monthly if v is not None]
+    if new_customers is not None:
+        stages.append(new_customers)
+    if any(a < b for a, b in zip(stages, stages[1:])) or (new_customers == 0 and gross_profit_usd):
+        raise ValueError("Inconsistent sales funnel")
+
+    def rounded(n):
+        x = n * 100
+        return (math.floor(x) + (x - math.floor(x) >= .5)) / 100
+
+    return dict(bookings_per_month=bookings_per_month, meetings_per_month=meetings_per_month,
+                qualified_per_month=qualified_per_month, new_customers=new_customers,
+                gross_profit_usd=gross_profit_usd,
+                attendance_pct=rounded(100 * meetings_per_month / bookings_per_month)
+                if bookings_per_month and meetings_per_month is not None else None,
+                per_meeting=rounded(cost_usd / (months * meetings_per_month)) if meetings_per_month else None,
+                per_qualified_usd=rounded(cost_usd / (months * qualified_per_month)) if qualified_per_month else None,
+                cac_usd=rounded(cost_usd / new_customers) if new_customers else None,
+                roi_pct=rounded(100 * (gross_profit_usd - cost_usd) / cost_usd)
+                if cost_usd and gross_profit_usd is not None else None)

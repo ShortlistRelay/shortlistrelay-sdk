@@ -6,6 +6,17 @@ import shortlistrelay as sr
 
 
 class TestClient(unittest.TestCase):
+    def test_outcomes(self):
+        a = dict(months=3, cost_usd=4350, bookings_per_month=10, meetings_per_month=8, qualified_per_month=5)
+        r = sr.outcomes(**a, new_customers=2, gross_profit_usd=6000)
+        self.assertEqual([r[k] for k in ('attendance_pct','per_meeting','per_qualified_usd','cac_usd','roi_pct')],
+                         [80,181.25,290,2175,37.93])
+        self.assertIsNone(sr.outcomes(**a)['roi_pct'])
+        self.assertEqual(sr.outcomes(**a, new_customers=0, gross_profit_usd=0)['roi_pct'], -100)
+        for bad in (dict(new_customers=16), dict(months=0), dict(cost_usd=float('nan')), dict(qualified_per_month=9)):
+            with self.assertRaises(ValueError):
+                sr.outcomes(**(a | bad))
+
     def test_filter(self):
         row = dict(currency="JPY", unit="month", rate=100, basis="from")
         rows = [row, dict(row, rate=None), dict(row, unit="day"),

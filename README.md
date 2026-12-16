@@ -78,3 +78,21 @@ node --test javascript/test.mjs
 ```
 
 [MIT](https://github.com/ShortlistRelay/shortlistrelay-sdk/blob/main/LICENSE) covers the SDK code. The [published dataset](https://huggingface.co/datasets/ShortlistRelay/sales-cost-scenarios) has [separate CC BY 4.0 terms](https://github.com/ShortlistRelay/sales-cost-scenarios/blob/main/LICENSE.md). See the [website terms](https://shortlistrelay.com/terms) for API content.
+
+## Calculate sales outcomes offline (0.2.0)
+
+Use the [calculator](https://shortlistrelay.com/calculator#routes) to estimate total period cost including management time. Enter monthly counts for bookings, held meetings and qualified meetings. Customers and gross profit before acquisition costs cover the entire period. The following hypothetical three-month pilot costs $290 per qualified meeting and $2,175 per customer. ROI is 37.93%.
+
+```python
+from shortlistrelay import outcomes
+print(outcomes(cost_usd=4350, months=3, bookings_per_month=10, meetings_per_month=8,
+               qualified_per_month=5, new_customers=2, gross_profit_usd=6000))
+```
+
+```js
+import {outcomes} from 'shortlistrelay'
+console.log(outcomes({cost_usd:4350, months:3, bookings_per_month:10, meetings_per_month:8,
+  qualified_per_month:5, new_customers:2, gross_profit_usd:6000}))
+```
+
+Use 1–120 whole months, whole counts from zero to 1 billion and nonnegative USD totals up to 1 trillion (minimum positive amount $0.01). Omit unknown metrics. Undefined ratios return null or None. ROI is 100 × (gross profit − cost) / cost. Zero profit with positive spend yields −100%. No inputs are sent to a server.

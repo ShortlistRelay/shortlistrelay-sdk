@@ -1,6 +1,6 @@
 {
   "name": "shortlistrelay",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read-only ShortlistRelay client for sales provider comparison and pilot cost estimates",
   "type": "module",
   "exports": "./javascript/shortlistrelay.mjs",

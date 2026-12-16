@@ -20,3 +20,14 @@ test('page cursor and retry metadata', async t => {
   await assert.rejects(search({market:'JP', limit:1, cursor:'abc_1'}),
     err => err instanceof APIError && err.status === 429 && err.retryAfter === '10')
 })
+
+import {outcomes} from './shortlistrelay.mjs'
+test('monthly stages and period totals', () => {
+  const a = {months:3,cost_usd:4350,bookings_per_month:10,meetings_per_month:8,qualified_per_month:5}
+  const r = outcomes({...a,new_customers:2,gross_profit_usd:6000})
+  assert.deepEqual([r.attendance_pct,r.per_meeting,r.per_qualified_usd,r.cac_usd,r.roi_pct],[80,181.25,290,2175,37.93])
+  assert.equal(outcomes(a).roi_pct,null)
+  assert.equal(outcomes({...a,new_customers:0,gross_profit_usd:0}).roi_pct,-100)
+  for (const bad of [{new_customers:16},{months:0},{cost_usd:NaN},{qualified_per_month:9}])
+    assert.throws(() => outcomes({...a,...bad}),RangeError)
+})

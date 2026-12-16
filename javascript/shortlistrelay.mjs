@@ -59,3 +59,35 @@ export function shortlist(offers, {currency, unit, maxRate}) {
     Number.isFinite(row.rate) && row.rate >= 0 && row.rate <= maxRate &&
     ['from', 'published'].includes(row.basis))
 }
+
+/** USD period cost, monthly funnel counts, period wins and pre-acquisition gross profit. */
+export function outcomes({cost_usd: cost, months, bookings_per_month: booked = null,
+  meetings_per_month: held = null, qualified_per_month: qualified = null,
+  new_customers: customers = null, gross_profit_usd: profit = null}) {
+  const counts = [booked, held, qualified, customers]
+  if (!Number.isInteger(months) || months < 1 || months > 120 ||
+      counts.some(n => n !== null && (!Number.isInteger(n) || n < 0 || n > 1e9)) ||
+      !Number.isFinite(cost) || [cost, profit].some(n => n !== null && (!Number.isFinite(n) || n < 0 || n > 1e12 || (n > 0 && n < .01))))
+    throw new RangeError('Invalid months, counts or USD totals')
+  const result = routeOutcomes(cost, months, booked, held, qualified, customers, profit)
+  if (!result) throw new RangeError('Inconsistent sales funnel')
+  return result
+}
+
+// Shared by the calculator and MCP. Meetings are monthly, customers and gross profit are period totals.
+function routeOutcomes(cost, months, booked, held, qualified, customers, profit) {
+  const stages = [booked, held, qualified].map(n => n == null ? null : n * months)
+  const known = [...stages, customers].filter(n => n != null)
+  if (known.some((n,i) => i > 0 && n > known[i-1]) || (customers === 0 && profit)) return null
+  const round = n => Math.round(n * 100) / 100
+  return {
+    bookings_per_month: booked ?? null, meetings_per_month: held ?? null,
+    qualified_per_month: qualified ?? null, new_customers: customers ?? null,
+    gross_profit_usd: profit ?? null,
+    attendance_pct: booked && held != null ? round(100 * held / booked) : null,
+    per_meeting: stages[1] ? round(cost / stages[1]) : null,
+    per_qualified_usd: stages[2] ? round(cost / stages[2]) : null,
+    cac_usd: customers ? round(cost / customers) : null,
+    roi_pct: cost && profit != null ? round(100 * (profit - cost) / cost) : null
+  }
+}
